@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: springboot-tcp-client-demo
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+
+iot:
+  client:
+    reconnect-delay-seconds: 5
+    devices:
+      - id: dev-001
+        host: 127.0.0.1
+        port: 9001
+        connect-timeout-millis: 3000
+      - id: dev-002
+        host: 127.0.0.1
+        port: 9002
+        connect-timeout-millis: 3000
+  mock:
+    enabled: true
+    ports: [9001, 9002]
+
+logging:
+  level:
+    com.example.tcpclientdemo: INFO
